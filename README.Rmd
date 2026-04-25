@@ -7,6 +7,7 @@ Den här rapporten har som syfte att undersöka och analysera vilka kundfaktorer
 -   `scripts/01_prepare_data.R` städar och förbereder data
 -   `scripts/02_analysis.R` gör analysen
 -   `scripts/03_figures.R` skapar och sparar figurer
+-   `scripts/04_regressions.R` skapar regressionsmodeller
 -   `insurance_report.qmd` kör hela projektet
 
 ## Så kör du projektet
