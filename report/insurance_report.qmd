@@ -1,0 +1,68 @@
+---
+title: "insurance_report"
+format: html
+---
+
+```{r}
+library(tidyverse)
+insurance_cost_raw <- read_csv("../data/insurance_costs.csv")
+source("../scripts/01_prepare_data.R")
+source("../scripts/02_analysis.R")
+source("../scripts/03_figures.R")
+source("../scripts/04_regressions.R")
+```
+
+# Introduktion
+
+Den här rapporten har som syfte att undersöka och analysera vilka kundfaktorer som har ett samband med försäkringskostnader.
+
+# Deskriptiv analys
+
+## Hur ser försäkringskostnaderna ut för olika åldrar?
+
+```{r}
+p_age_charges
+```
+
+```{r}
+age_groups_charges
+```
+
+Resultaten visar att försäkringskostnaderna ökar med åldern, där den äldre gruppen har högst genomsnittliga och mediana kostnader. Detta tyder på att åldern är en viktig faktor i prissättningen. Samtidigt förekommer höga kostnader i alla åldergrupper vilket indikerar att andra variabler, såsom livstil eller hälsa också påverkar konstanderna.
+
+## Hur varierar försäkringskostnaderna mellan grupper baserat på rökstatus och förekomst av kronisk sjukdom?
+
+```{r}
+p_smoking_charges
+```
+
+```{r}
+smoking_p_test
+```
+
+```{r}
+lifestyle_factors
+```
+
+Både boxploten och tabellen visar att försäkringskostnaderna tydligt är högre för rökare än för icke-rökare. Rökare har ungefär dubbelt så höga kostnader i genomsnitt jämfört med icke-rökare. t-test visar på en statistiskt signifikant skilland mellan rökare och icke-rökare med p-värde \< 0.05. Det framgår också att kunder med kronisk sjukdom har högre kostander än de utan, oavsett rökstatus. Den högsta kostnadsnivån återfinns dock bland rökare med kronisk sjukdom, vilket indikerar en kombinerad effekt av dessa faktorer. Sammantaget pekar resultaten på att rökning är en starkt drivande faktor bakom ökade försäkringskonstnader.
+
+## Hur ser försäkringskostnader ut för olika BMI?
+
+```{r}
+p_bmi_charges
+```
+
+Grafen visar ett positivt samband mellan BMI och försäkringskostander. Sambandet ser dock ut att vara ganska svagt och spridningen ser ut att vara stor. Det tyder på att BMI ensamt inte kan förklara de stora variationerna i kostnaden.
+
+# Regressionsanalys
+
+```{r}
+comparing_models
+```
+
+```{r}
+summary(reg_model_3)
+```
+
+Regressionsmodell 3 har en adjusted R-squared ca 70,5% vilket är högt och tyder på att de valda variablerna gör ett bra jobb med att förklarar variationen i försäkringskostnader. Alla variabler har ett p-värde \< 0.05 vilket betyder att de de är statistiskt signifikanta. Rökning har den största effekten där att vara rökare ökar den förväntade kostnaden med 7719 kr om allt annat är statiskt.\
+Näst största faktorn är kroniska sjukdomar som ökar kostnaden med ca 3932 kr.
