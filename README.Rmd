@@ -1,0 +1,22 @@
+# Insurance costs
+
+Den här rapporten har som syfte att undersöka och analysera vilka kundfaktorer som har ett samband med försäkringskostnader.
+
+## Filer
+
+-   `scripts/01_prepare_data.R` städar och förbereder data
+-   `scripts/02_analysis.R` gör analysen
+-   `scripts/03_figures.R` skapar och sparar figurer
+-   `insurance_report.qmd` kör hela projektet
+
+## Så kör du projektet
+
+Öppna projektet i RStudio och kör `insurance_report.qmd`
+
+## Paket
+
+-   tidyverse
+
+## Output
+
+Figurer sparas i `output`.
